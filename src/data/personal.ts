@@ -18,7 +18,7 @@ export const personal: PersonalInfo = {
   intro:
     'Backend-focused software engineer working with Python, FastAPI and PostgreSQL. I design clean, well-structured APIs, background processing and AI-powered automations.',
 
-  highlightStack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'],
+  highlightStack: ['Python', 'FastAPI', 'n8n', 'RAG', 'AI Automation', 'AI Agent', 'CI/CD', 'Docker'],
 
   status: 'Software Developer',
 
