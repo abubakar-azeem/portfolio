@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Values below are filled in from src/data/personal.ts at build time. -->
+    <title>%%TITLE%%</title>
+    <meta name="description" content="%%DESCRIPTION%%" />
+    <meta name="keywords" content="%%KEYWORDS%%" />
+    <meta name="author" content="%%AUTHOR%%" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the saved (or system) theme before first paint, so the page never flashes. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    %%CANONICAL%%
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%%TITLE%%" />
+    <meta property="og:description" content="%%DESCRIPTION%%" />
+    <meta property="og:image" content="%%OG_IMAGE%%" />
+    %%OG_URL%%
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%%TITLE%%" />
+    <meta name="twitter:description" content="%%DESCRIPTION%%" />
+    <meta name="twitter:image" content="%%OG_IMAGE%%" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+    />
+
+    <script type="application/ld+json">%%JSON_LD%%</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

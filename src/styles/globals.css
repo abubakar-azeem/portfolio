@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────
+   COLOUR SYSTEM: "Graphite & Cobalt"
+   Every colour has one job. Change values here, never in components.
+
+   bg / surface / surface-2   page and card layers (cool graphite or paper white)
+   fg / muted / subtle        text: primary, secondary, metadata
+   line / line-strong         hairlines and borders
+   accent                     cobalt blue, the single brand colour: emphasis words,
+                              section numbers, links, timeline, button hover
+   accent-soft                tinted backgrounds behind accent icons
+   signal                     amber, used sparingly for "live" details only
+                              (status dot, values in the API card)
+   ok                         success state (the "200 OK" badge)
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Light theme */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --fg: #0d111a;
+  --muted: #4a5365;
+  --subtle: #7f889a;
+  --line: rgb(13 17 26 / 0.09);
+  --line-strong: rgb(13 17 26 / 0.18);
+  --accent: #2e5bff;
+  --accent-soft: rgb(46 91 255 / 0.08);
+  --signal: #b4690e;
+  --ok: #138a52;
+  --grain-opacity: 0.025;
+  --shadow: 0 24px 60px -32px rgb(13 17 26 / 0.25);
+  color-scheme: light;
+}
+
+:root.dark {
+  /* Dark theme */
+  --bg: #0b0d12;
+  --surface: #11141b;
+  --surface-2: #181c25;
+  --fg: #e9ecf2;
+  --muted: #a0a8b8;
+  --subtle: #697286;
+  --line: rgb(233 236 242 / 0.08);
+  --line-strong: rgb(233 236 242 / 0.16);
+  --accent: #7c9bff;
+  --accent-soft: rgb(124 155 255 / 0.12);
+  --signal: #f2b45a;
+  --ok: #5bd69a;
+  --grain-opacity: 0.035;
+  --shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+  --shadow-card: var(--shadow);
+}
+
+@theme {
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Fine film grain over everything: adds depth without gradients. */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll reveal: elements fade up once when they enter the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animated underline for text links. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ease-out-soft);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
