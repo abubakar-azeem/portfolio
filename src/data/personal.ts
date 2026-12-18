@@ -20,7 +20,7 @@ export const personal: PersonalInfo = {
 
   highlightStack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'],
 
-  status: 'Software Developer at Crypthon Technologies',
+  status: 'Software Developer',
 
   about: [
     'I’m a software engineer from Lahore with 2+ years of hands-on software development. Most of my work is in Python: REST APIs built with FastAPI, structured around Clean Architecture and the Repository Pattern so they stay easy to change as products grow.',
